@@ -1,5 +1,6 @@
 # Install with: ./scripts/install_deps.sh
 # (Cursor may set PIP_CACHE_DIR to a sandbox path; plain pip can time out on large wheels.)
+certifi>=2024.0.0
 google-generativeai>=0.8.0
 python-dotenv>=1.0.0
 PyMuPDF>=1.24.0

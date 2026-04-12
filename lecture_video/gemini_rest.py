@@ -4,11 +4,24 @@ from __future__ import annotations
 
 import json
 import base64
+import ssl
 import urllib.error
 import urllib.request
 from pathlib import Path
 
+try:
+    import certifi
+except ImportError:
+    certifi = None  # type: ignore[assignment]
+
 from lecture_video.config import gemini_api_key, gemini_model
+
+
+def _ssl_context() -> ssl.SSLContext:
+    """macOS Python.org builds often lack a default CA bundle; certifi fixes HTTPS."""
+    if certifi is not None:
+        return ssl.create_default_context(cafile=certifi.where())
+    return ssl.create_default_context()
 
 
 def generate_text_with_image(prompt: str, image_png_path: Path) -> str:
@@ -46,7 +59,7 @@ def generate_text_with_image(prompt: str, image_png_path: Path) -> str:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=300) as resp:
+        with urllib.request.urlopen(req, timeout=300, context=_ssl_context()) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="replace")

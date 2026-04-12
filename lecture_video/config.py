@@ -14,14 +14,15 @@ def _load_env_file() -> None:
             continue
         key, _, val = line.partition("=")
         key, val = key.strip(), val.strip().strip('"').strip("'")
-        if key and key not in os.environ:
+        if key:
             os.environ[key] = val
 
 
 try:
     from dotenv import load_dotenv
 
-    load_dotenv(_REPO_ROOT / ".env")
+    # Allow .env to win over empty placeholder vars some hosts inject in the environment.
+    load_dotenv(_REPO_ROOT / ".env", override=True)
 except ImportError:
     _load_env_file()
 
@@ -40,4 +41,5 @@ def default_work_dir() -> Path:
 
 
 def gemini_model() -> str:
-    return os.environ.get("GEMINI_MODEL", "gemini-2.0-flash").strip()
+    # Older IDs like gemini-2.0-flash may 404 for new API keys; override via GEMINI_MODEL.
+    return os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()

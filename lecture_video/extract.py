@@ -42,6 +42,14 @@ def pdf_to_images(pdf_path: Path, out_dir: Path, zoom: float = 2.0) -> list[Path
 def _pdf_to_images_pdfium(pdf_path: Path, out_dir: Path, zoom: float = 2.0) -> list[Path]:
     import pypdfium2 as pdfium
 
+    try:
+        import PIL  # noqa: F401
+    except ImportError as e:
+        raise RuntimeError(
+            "Rendering with pypdfium2 requires Pillow to write PNGs (pypdfium2 v5+ removed "
+            "bitmap.save). Install: pip install Pillow"
+        ) from e
+
     out_dir.mkdir(parents=True, exist_ok=True)
     pdf = pdfium.PdfDocument(str(pdf_path))
     paths: list[Path] = []
@@ -50,12 +58,7 @@ def _pdf_to_images_pdfium(pdf_path: Path, out_dir: Path, zoom: float = 2.0) -> l
             page = pdf[i]
             bitmap = page.render(scale=zoom)
             path = out_dir / f"slide_{i + 1:04d}.png"
-            if hasattr(bitmap, "save"):
-                bitmap.save(str(path))
-            else:
-                from PIL import Image
-
-                bitmap.to_pil().save(str(path))
+            bitmap.to_pil().save(str(path))
             paths.append(path)
     finally:
         pdf.close()
