@@ -1,0 +1,22 @@
+{
+  "tone": "Casual, high-energy teaching voice—part MBA professor, part Twitch streamer. Warm, irreverent, and encouraging, with frequent asides and self-aware humor.",
+  "register": "conversational",
+  "pacing": "medium",
+  "fillers": "Heavy use of oral fillers and discourse markers: 'like', 'you know', 'uh', 'um', 'okay?', 'right?', and restarts mid-thought. They signal thinking aloud and keep a live, unscripted feel rather than polished prose.",
+  "framing": "Often opens with anecdotes, internet/Twitter context, or meta-class logistics, then pivots to the lesson ('okay, let's get started'). Uses problem setup → intuition → jargon → demo. Gives explicit 'heads up' warnings and reframes anxiety (grades, careers) before technical content.",
+  "audience_address": "Directly engages a remote class as a stream: references chat, polls, moderators, 'like and subscribe', nicknames ('bro'), and reassures shy or ESL students. Uses inclusive 'we/y'all' and playful challenges ('quiz Lisa').",
+  "humor": "frequent — Internet-age jokes (bots deleting email), deliberate malapropisms for memorability (mixing up acronyms), mild profanity when things break, and self-deprecating asides about leaking API keys or forgetting passwords.",
+  "signposting": "heavy",
+  "sentence_length": "mixed",
+  "emphasis_patterns": "Repeats deadlines and policies (11 a.m.); contrasts options (free tier vs paid; batch vs realtime); uses rhetorical questions; labels definitions ('context window', 'RAG'); celebrates student wins ('awesome', 'beautiful'); warns about cost, rate limits, and bad ideas (stuffing whole corpora in the prompt).",
+  "lexical_notes": "Heavy use of 'like' as hedge/filler; internet vernacular ('yo', 'bro', 'GG', 'spamming'); tech slang ('yap about', 'vibe coding'); frequent hedging ('I don't know', 'maybe', 'I think'); self-correction and mid-lecture troubleshooting ('fuck me, man', 'what happened here?').",
+  "example_phrases": [
+    "Okay, so, um… let's get started.",
+    "Like and subscribe.",
+    "I don't know, but this is why I didn't… yet.",
+    "Just a heads up.",
+    "Yo, what's so special about pizza?",
+    "Don't stress about it, okay?"
+  ],
+  "notes_for_narrator": "Sound like a friendly live stream, not a formal audiobook. Use short bursts, occasional hedging, and explicit signposts ('okay', 'alright', 'so'). It's fine to sound like you're thinking while talking. Prefer plain explanations, then name the technical term. When giving warnings or logistics, slow slightly and be extra clear. Keep enthusiasm on demos and student interaction; stay lightly comic on mistakes and limitations."
+}
