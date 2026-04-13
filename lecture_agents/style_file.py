@@ -7,8 +7,8 @@ from pathlib import Path
 
 import google.generativeai as genai
 
-from lecture_video.config import gemini_api_key, gemini_model
-from lecture_video.jsonutil import parse_json_blob
+from lecture_agents.config import gemini_api_key, gemini_model
+from lecture_agents.jsonutil import parse_json_blob
 
 
 STYLE_JSON_PROMPT = """You are analyzing a raw lecture transcript (live class / stream).

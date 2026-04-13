@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from lecture_video.slide_description_agent import (
+from lecture_agents.slide_description_agent import (
     new_project_dir,
     run_slide_description_pipeline,
     write_slide_description_json,

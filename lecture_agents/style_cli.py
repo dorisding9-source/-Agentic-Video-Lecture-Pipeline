@@ -6,8 +6,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from lecture_video.repo_root import repo_root
-from lecture_video.style_file import build_style_document, write_style_json
+from lecture_agents.repo_root import repo_root
+from lecture_agents.style_file import build_style_document, write_style_json
 
 
 def main() -> None:

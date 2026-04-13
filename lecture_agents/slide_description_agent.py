@@ -6,10 +6,10 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from lecture_video.config import gemini_model
-from lecture_video.extract import pdf_to_images
-from lecture_video.gemini_rest import generate_text_with_image
-from lecture_video.repo_root import repo_root
+from lecture_agents.config import gemini_model
+from lecture_agents.extract import pdf_to_images
+from lecture_agents.gemini_rest import generate_text_with_image
+from lecture_agents.repo_root import repo_root
 
 
 def new_project_dir(base: Path | None = None) -> Path:

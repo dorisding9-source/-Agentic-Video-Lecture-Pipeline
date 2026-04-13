@@ -8,9 +8,9 @@ from pathlib import Path
 import google.generativeai as genai
 from PIL import Image
 
-from lecture_video.config import gemini_api_key, gemini_model
-from lecture_video.jsonutil import parse_json_blob
-from lecture_video.style_file import build_style_document
+from lecture_agents.config import gemini_api_key, gemini_model
+from lecture_agents.jsonutil import parse_json_blob
+from lecture_agents.style_file import build_style_document
 
 
 def _client():
@@ -30,7 +30,7 @@ def _generate(prompt: str, images: list[Image.Image] | None = None) -> str:
 
 
 def style_profile_from_transcript(transcript: str) -> dict:
-    """Same schema as root `style.json` (see `lecture_video.style_file`)."""
+    """Same schema as root `style.json` (see `lecture_agents.style_file`)."""
     return build_style_document(transcript)
 
 

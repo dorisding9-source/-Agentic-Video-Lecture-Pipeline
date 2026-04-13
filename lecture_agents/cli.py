@@ -6,17 +6,17 @@ import argparse
 import json
 from pathlib import Path
 
-from lecture_video.assemble import build_video
-from lecture_video.config import default_work_dir
-from lecture_video.extract import pdf_to_images
-from lecture_video.gemini_pipeline import (
+from lecture_agents.assemble import build_video
+from lecture_agents.config import default_work_dir
+from lecture_agents.extract import pdf_to_images
+from lecture_agents.gemini_pipeline import (
     describe_slides,
     narrations_per_slide,
     premise_and_arc,
 )
-from lecture_video.repo_root import repo_root
-from lecture_video.style_file import build_style_document, read_style_json, write_style_json
-from lecture_video.tts import synthesize_slides
+from lecture_agents.repo_root import repo_root
+from lecture_agents.style_file import build_style_document, read_style_json, write_style_json
+from lecture_agents.tts import synthesize_slides
 
 
 def _write_json(path: Path, data: object) -> None:
@@ -44,7 +44,7 @@ def main() -> None:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("lecture_video_out.mp4"),
+        default=Path("lecture_agents_out.mp4"),
         help="Output MP4 path",
     )
     parser.add_argument(
@@ -87,7 +87,7 @@ def main() -> None:
         if not args.transcript:
             raise SystemExit(
                 "No style.json found. Pass --transcript /path/to.txt "
-                "or run: python -m lecture_video.style_cli"
+                "or run: python -m lecture_agents.style_cli"
             )
         transcript_path = args.transcript.resolve()
         if not transcript_path.is_file():

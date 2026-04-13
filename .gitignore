@@ -4,10 +4,13 @@ __pycache__/
 .pytest_cache/
 .venv/
 .pip-cache/
-projects/**/slide_images/
 vendor/
 venv/
 work/
 output/
+
+# Pipeline outputs (large; recreated when you run the pipeline)
+projects/**/slide_images/
+projects/**/audio/
 *.mp3
 *.mp4

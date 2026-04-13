@@ -43,3 +43,21 @@ def default_work_dir() -> Path:
 def gemini_model() -> str:
     # Older IDs like gemini-2.0-flash may 404 for new API keys; override via GEMINI_MODEL.
     return os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+
+
+def gemini_tts_model() -> str:
+    """Gemini preview TTS model (see ai.google.dev Gemini speech generation)."""
+    return os.environ.get("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts").strip()
+
+
+def gemini_tts_voice() -> str:
+    return os.environ.get("GEMINI_TTS_VOICE", "Kore").strip()
+
+
+def elevenlabs_api_key() -> str | None:
+    k = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    return k or None
+
+
+def elevenlabs_voice_id() -> str:
+    return os.environ.get("ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM").strip()

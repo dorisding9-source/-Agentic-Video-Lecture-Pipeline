@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from lecture_agents.ffmpeg_util import ffmpeg_executable
+
 
 def _run(cmd: list[str]) -> None:
     p = subprocess.run(cmd, capture_output=True, text=True)
@@ -16,14 +18,7 @@ def _run(cmd: list[str]) -> None:
 
 
 def _which_ffmpeg() -> str:
-    from shutil import which
-
-    path = which("ffmpeg")
-    if not path:
-        raise RuntimeError(
-            "ffmpeg not found on PATH. Install ffmpeg (e.g. brew install ffmpeg)."
-        )
-    return path
+    return ffmpeg_executable()
 
 
 def segments_to_mp4(
@@ -34,6 +29,9 @@ def segments_to_mp4(
 ) -> list[Path]:
     """
     For each slide, produce a short MP4 (still image + matching audio).
+
+    Uses ``-shortest`` so duration follows the audio stream (still image loops until audio ends),
+    avoiding extra black/silent tail after the voice ends.
     """
     if len(image_paths) != len(audio_paths):
         raise ValueError("images and audio counts must match")
@@ -52,6 +50,10 @@ def segments_to_mp4(
             img.as_posix(),
             "-i",
             aud.as_posix(),
+            "-map",
+            "0:v:0",
+            "-map",
+            "1:a:0",
             "-vf",
             vf,
             "-c:v",

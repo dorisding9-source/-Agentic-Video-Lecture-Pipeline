@@ -1,0 +1,31 @@
+{
+  "thesis": "This lecture proposes an agentic flow architecture to overcome the challenges of AI generating long, coherent documents, specifically demonstrating its application to movie screenplays.",
+  "scope": "The session primarily covers the step-by-step construction and function of an agentic flow for generating movie screenplays, detailing how different AI agents contribute to a hierarchical structure. It also briefly introduces the concept of enhancement agents for refining outputs and touches upon generalizing this architecture to other long text documents beyond screenplays.",
+  "learning_objectives": [
+    "Explain the inherent difficulties AI faces in generating coherent long-form documents in a 'one-shot' approach.",
+    "Describe the hierarchical breakdown of a screenplay, from premise to scenes.",
+    "Detail the roles and interactions of specific agents (Premise, Arc, Sequence, Scene) within an agentic screenplay generation flow.",
+    "Analyze the structure and content of JSON outputs from different stages of the screenplay generation process.",
+    "Implement or modify an agentic flow to generate a short screenplay.",
+    "Integrate enhancement agents to improve intermediate outputs in an agentic flow.",
+    "Adapt the agentic flow architecture for generating various types of long documents."
+  ],
+  "audience": "This lecture is intended for individuals interested in applying artificial intelligence to creative writing and long document generation, particularly those with a technical background who might engage in coding or system design for AI agents.",
+  "key_themes": [
+    "Agentic AI flows",
+    "Long document generation",
+    "Hierarchical text structure",
+    "Overcoming AI coherence limitations",
+    "Iterative content refinement",
+    "Automated screenplay writing",
+    "Generalizable AI architectures"
+  ],
+  "structure_summary": "The lecture begins by introducing the complexity of generating long, coherent documents with AI and highlights screenplays as a prime example of this challenge. It then progressively unveils a hierarchical 'agentic flow' solution, detailing each step from defining the premise to generating individual scenes, complete with example JSON outputs. The presentation then explores the concept of 'enhancement agents' to refine these generated outputs, before concluding with a discussion on generalizing this agentic architecture to different document types and outlining practical coding activities.",
+  "meta": {
+    "source_slide_description": "/Users/yufangding/Desktop/hw 7 new agent video/projects/project_2026-04-12_19-03-14/slide_description.json",
+    "source_slide_count": 18,
+    "source_pdf": "/Users/yufangding/Downloads/Lecture_17_AI_screenplays.pdf",
+    "generated_at": "2026-04-12T23:12:04.552712+00:00",
+    "model": "gemini-2.5-flash"
+  }
+}
